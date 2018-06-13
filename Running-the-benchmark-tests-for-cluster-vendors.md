@@ -35,9 +35,9 @@ singularity pull --name IMAGE.simg docker://spxiwh/docker-ligo-lalsuite-dev:stre
 singularity run IMAGE.simg
 ```
 
-## Instructions for running for the benchmarks
+# Instructions for running for the benchmarks
 
-### Pycbc
+## Pycbc
 
 Below is the proposed PyCBC benchmark. It uses a public template bank
 from git-hub, and pulls data from LOSC at runtime. I didn't use an
@@ -138,7 +138,7 @@ These numbers are also divided by the number of *physical* cores to give the eva
 
 _These temporary numbers are based on the rapid benchmark. They may not be reliable as things like setup time might be relevant here. Don't read too much into these other than getting a typical order of scale._
 
-### Waveform generation
+## Waveform generation
 
 Michael has a little waveform generation benchmark here: https://git.ligo.org/michael.puerrer/TD-wf-bench.
 It can run on any number of cores with MPI. Runtime can be tuned by changing the starting frequency or total mass. Current settings are chosen for short runtimes for testing.
@@ -166,7 +166,7 @@ Then run the benchmark
 ./wf_bench.sh ${NPROCESSES}
 ```
 
-### lalinference
+## lalinference
 
 Here is a benchmark for the lalinference parameter estimation code.
 
