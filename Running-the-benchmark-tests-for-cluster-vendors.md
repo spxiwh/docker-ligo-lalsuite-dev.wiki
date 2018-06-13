@@ -1,5 +1,3 @@
-# Running the benchmark tests for cluster vendors 
-
 In this page we describe the benchmark tests that must be run to assess the performance of potential compute nodes that will be required as part of a formal offer in response to our tender process.
 
 The benchmark consists of a number of tests, all of which must be run, and the results of these are combined together to give one final performance number. In addition to the performance tests, the energy usage must also be documented (need to add some stuff about that!!!)
