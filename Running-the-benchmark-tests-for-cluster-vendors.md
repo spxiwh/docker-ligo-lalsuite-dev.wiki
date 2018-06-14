@@ -24,7 +24,7 @@ https://hub.docker.com/r/spxiwh/docker-ligo-lalsuite-dev/
 
 The instructions for building this image (the Dockerfile) can be found here:
 
-https://github.com/spxiwh/docker-ligo-lalsuite-dev/blob/jessie/Dockerfile
+https://github.com/spxiwh/docker-ligo-lalsuite-dev/blob/stretch/Dockerfile
 
 vendors are permitted to use their own install stage to, for example, build optimized versions of underlying libraries but the codes must run to completion and produce scientifically meaningful results, as defined below. _Should we allow vendors this freedom? Currently the codes are not verifying their output, but we can add some sanity checks._
 
