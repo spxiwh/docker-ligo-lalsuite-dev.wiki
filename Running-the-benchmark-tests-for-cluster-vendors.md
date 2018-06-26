@@ -246,3 +246,16 @@ Some examples on some standard machines for the short benchmark (note that the s
 | ------------- |:-----:|
 | Pinatubo @ vulcan 1 JOB    |           2.55780642521       |
 | krakatoa @ vulcan 1 JOB    |           1.5627930236        |
+
+## Energy monitoring
+
+The vendor is required to report the energy usage of the full cluster running under full load, and this must be within the limits specified in the tender document. To do this the vendor is required to use an energy meter to measure the power usage of the proposed machines while under full load.
+
+This should be measured by starting the PyCBC benchmark test using a number of processes equal to the number of physical cores of the system. After running the tests for 10 minutes (to allow the jobs to run through any setup tasks) the vendor should start the energy meter and measure the energy used over the next 2 hours. The PyCBC benchmark jobs must continue to run during these two hours.
+
+The energy consumed (measured in kilowatt-hours (kWh) for both the small and big compute nodes), is then divided by 2 (2 hours) to get the power used and this number is used to compute the total energy of the cluster according to.
+
+E_total = E_big-nodes * N_big-nodes + E_small-nodes * N_small-nodes
+
+where E_big-nodes is the power usage (in kW) for the big nodes, and E_small-nodes the same for the small nodes.
+N_big-nodes is the proposed number of big nodes in the vendor's offer and N_small-nodes the number of small nodes.
