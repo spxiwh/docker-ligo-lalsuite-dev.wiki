@@ -259,3 +259,5 @@ E_total = E_big-nodes * N_big-nodes + E_small-nodes * N_small-nodes
 
 where E_big-nodes is the power usage (in kW) for the big nodes, and E_small-nodes the same for the small nodes.
 N_big-nodes is the proposed number of big nodes in the vendor's offer and N_small-nodes the number of small nodes.
+
+A limit on E_total is given in the tender document. Offers must not exceed this.
