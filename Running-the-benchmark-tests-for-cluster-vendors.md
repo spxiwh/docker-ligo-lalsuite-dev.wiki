@@ -202,8 +202,28 @@ Finally, for testing we have a quick-to-complete instance of the benchmark. This
 export NSTEPS=500
 
 # USE THIS SETTING IF WANTING TO TEST THE CODE IS FUNCTIONING
-export NSTEPS=-1
+export NSTEPS=100
 ```
+Then the benchmark can be started according to
+
+```
+# This line is important! Without it some parts of the job can unexpectedly start using multiple threads!
+export OMP_NUM_THREADS=1
+
+#run lalinference on the injection.
+TIMEFORMAT=%R
+
+for IDX in $(seq 1 ${NPROCS}); do
+mkdir RUN_${IDX}
+cd RUN_${IDX}
+{ time lalinference_bench --psdlength 1024 --psdstart 441416535.0 --seglen 32 --srate 4096.0 --trigtime 441417609 --ifo H1 --H1-channel H1:LDAS-STRAIN --H1-cache LALSimAdLIGO --dataseed 1324 --chirpmass-max 6.170374 --chirpmass-min 3.346569 --q-min 0.125 --comp-max 21.9986477179 --comp-min 1.49140053129 --disable-spin --amporder 0 --fref 100 --inj ../injections.xml --event 0 --H1-timeslide 0 --trigtime 441417609 --psdstart 441416535.0 --tol 1.0 --H1-flow 20.0 --H1-fhigh 2047.96875 --ntemps 8 --np 8 --nsteps 1 --skip 100 --approx IMRPhenomPv2pseudoFourPN --outfile samples.hdf5  --randomseed 1829391048 --L1-flow 20.0  --V1-timeslide 0 --V1-cache LALSimAdVirgo  --L1-channel L1:LDAS-STRAIN --L1-fhigh 2047.96875 --V1-channel V1:h_16384Hz --V1-fhigh 2047.96875  --V1-flow 20.0 --L1-cache LALSimAdLIGO --L1-timeslide 0 --ifo V1 --ifo L1 --no-detector-frame --Niter ${NSTEPS} &> logging; } 2> runtime &
+cd ..
+done
+```
+
+
+
+OLD COMMAND KEPT HERE FOR FUTURE TESTING, PLEASE IGNORE THIS FOR NOW!!
 
 ```
 # This line is important! Without it some parts of the job can unexpectedly start using multiple threads!
