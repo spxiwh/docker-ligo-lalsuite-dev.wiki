@@ -202,7 +202,7 @@ Finally, for testing we have a quick-to-complete instance of the benchmark. This
 export NSTEPS=500
 
 # USE THIS SETTING IF WANTING TO TEST THE CODE IS FUNCTIONING
-export NSTEPS=100
+export NSTEPS=2000
 ```
 Then the benchmark can be started according to
 
