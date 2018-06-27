@@ -248,11 +248,9 @@ import h5py
 total_work = 0
 for i in range(int(${NPROCS})):
     f0=h5py.File('RUN_{}/samples.hdf5'.format(i+1))
-    nsamples=len(f0['lalinference/lalinference_mcmc/posterior_samples']['deltalogl'])
-
     time=open('RUN_{}/runtime'.format(i+1),'r')
     runtime=float(time.readline())
-    total_work += nsamples/runtime
+    total_work += 1./runtime
 
 print total_work
 
