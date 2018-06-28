@@ -199,7 +199,7 @@ Finally, for testing we have a quick-to-complete instance of the benchmark. This
 
 ```
 # USE THIS SETTING WHEN DOING A PRODUCTION BENCHMARK
-export NSTEPS=500
+export NSTEPS=100000
 
 # USE THIS SETTING IF WANTING TO TEST THE CODE IS FUNCTIONING
 export NSTEPS=2000
