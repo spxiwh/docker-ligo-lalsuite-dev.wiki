@@ -56,12 +56,6 @@ curl -L https://losc.ligo.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-11262566
 
 pycbc_coinc_bank2hdf --bank-file H1L1-HYPERBANK_SEOBNRv4v2_VARFLOW_THORNE-1163174417-604800.xml.gz --output-file H1L1-HYPERBANK_SEOBNRv4v2_VARFLOW_THORNE-1163174417-604800.hdf
 
-mv H1L1-SPLITBANK_0.hdf tmp.hdf
-
-rm -f H1L1-SPLITBANK_*hdf
-
-mv tmp.hdf H1L1-SPLITBANK_0.hdf
-
 export SCHEME=cpu
 ```
 
