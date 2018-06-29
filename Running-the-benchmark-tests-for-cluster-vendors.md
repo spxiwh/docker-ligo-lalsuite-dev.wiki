@@ -92,6 +92,8 @@ for IDX in $(seq 1 ${N_JOBS}); do pycbc_inspiral --sgchisq-snr-threshold 6.0 --s
 
 ```
 
+**Ensure the above jobs have all finished before moving on!**
+
 ```
 # This line is important! Without it some parts of the job can unexpectedly start using multiple threads!
 export OMP_NUM_THREADS=1
