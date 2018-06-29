@@ -49,15 +49,12 @@ really be included in the docker image. Still at least the docker
 image provides a list of instructions for installing all the necessary
 things.
 
-First we setup for the jobs by downloading necessary input files and preparing them. This is not part of the benchmark. _Currently this is set up for a rapid turnaround. Use templates-per-bank 10000 for the full benchmark_
-
+First we setup the jobs by downloading necessary input files and preparing them. This is not part of the benchmark.
 ```
 curl -L https://raw.githubusercontent.com/ligo-cbc/pycbc-config/master/O2/bank/H1L1-HYPERBANK_SEOBNRv4v2_VARFLOW_THORNE-1163174417-604800.xml.gz > H1L1-HYPERBANK_SEOBNRv4v2_VARFLOW_THORNE-1163174417-604800.xml.gz
 curl -L https://losc.ligo.org/archive/data/O1/1126170624/L-L1_LOSC_4_V1-1126256640-4096.gwf > L-L1_LOSC_4_V1-1126256640-4096.gwf
 
 pycbc_coinc_bank2hdf --bank-file H1L1-HYPERBANK_SEOBNRv4v2_VARFLOW_THORNE-1163174417-604800.xml.gz --output-file H1L1-HYPERBANK_SEOBNRv4v2_VARFLOW_THORNE-1163174417-604800.hdf
-
-pycbc_hdf5_splitbank --bank-file H1L1-HYPERBANK_SEOBNRv4v2_VARFLOW_THORNE-1163174417-604800.hdf --templates-per-bank 1000 --output-prefix H1L1-SPLITBANK_ --random-sort
 
 mv H1L1-SPLITBANK_0.hdf tmp.hdf
 
@@ -65,8 +62,28 @@ rm -f H1L1-SPLITBANK_*hdf
 
 mv tmp.hdf H1L1-SPLITBANK_0.hdf
 
-# Can also use SCHEME=mkl to use MKL FFT libraries if available
 export SCHEME=cpu
+```
+
+Next we need to make some decisions. First if testing the benchmark to see if it will run to completion on a specific system, one can set NTEMPLATES to be low, as illustrated below. Otherwise it must be set as shown underneath.
+
+```
+# Use this if running the production benchmark
+export NTEMPLATES=10000
+
+# Use this if just wanting to test the benchmark
+export NTEMPLATES=1000
+
+# Run this after setting NTEMPLATES. If NTEMPLATES changes this must be rerun.
+pycbc_hdf5_splitbank --bank-file H1L1-HYPERBANK_SEOBNRv4v2_VARFLOW_THORNE-1163174417-604800.hdf --templates-per-bank ${NTEMPLATES} --output-prefix H1L1-SPLITBANK_ --random-sort
+mv H1L1-SPLITBANK_0.hdf tmp.hdf
+rm -f H1L1-SPLITBANK_*hdf
+mv tmp.hdf H1L1-SPLITBANK_0.hdf
+```
+
+We also must decide how many parallel jobs you want to run at the same time on the machine. For this benchmark we are free to use hyperthreading and even oversubscribe a node if neede. The benchmark will measure total performance.
+
+```
 # How many parallel jobs do you want to run at the same time on the machine?
 export N_JOBS=XXXX
 ```
