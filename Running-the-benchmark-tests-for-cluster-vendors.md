@@ -63,7 +63,7 @@ Next we need to make some decisions. First if testing the benchmark to see if it
 
 ```
 # Use this if running the production benchmark
-export NTEMPLATES=10000
+export NTEMPLATES=100000
 
 # Use this if just wanting to test the benchmark
 export NTEMPLATES=1000
